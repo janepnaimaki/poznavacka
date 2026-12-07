@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poznávačka – bezobratlí</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="dot"></span>
+      <div>
+        <h1>Poznávačka</h1>
+        <p>Non-bilateralia · Ploštěnci · Kroužkovci · Měkkýši · Hlístice</p>
+      </div>
+    </div>
+    <div class="score-box">
+      <div><strong id="scoreCorrect">0</strong><span>správně</span></div>
+      <div><strong id="scoreTotal">0</strong><span>celkem</span></div>
+      <div><strong id="scoreStreak">0</strong><span>v řadě</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="chips" id="groupChips" aria-label="Filtr skupin"></nav>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-mode="quiz" role="tab">Zkoušet</button>
+    <button class="tab" data-mode="cards" role="tab">Kartičky</button>
+    <button class="tab" data-mode="list" role="tab">Přehled</button>
+  </div>
+
+  <!-- ===== KVÍZ ===== -->
+  <section id="quiz" class="panel active">
+    <div class="quiz-grid">
+      <div class="figure-card">
+        <img id="quizImage" alt="obrázek organismu" loading="lazy">
+        <div class="figure-meta">
+          <span class="badge" id="quizGroup"></span>
+          <span class="counter" id="quizCounter"></span>
+        </div>
+      </div>
+
+      <div class="quiz-side">
+        <h2 class="question">Co je na obrázku?</h2>
+        <input id="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Napiš název…">
+
+        <div class="actions">
+          <button id="submitBtn" class="btn primary">Odeslat</button>
+          <button id="skipBtn" class="btn ghost">Nevím</button>
+          <button id="hintBtn" class="btn ghost" title="Napoví první písmeno">Nápověda</button>
+        </div>
+
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+        <p class="hintline" id="hint"></p>
+
+        <div class="progress"><div id="progressBar"></div></div>
+        <p class="muted small" id="progressText"></p>
+
+        <ul class="keymap">
+          <li><kbd>Enter</kbd> odeslat / další</li>
+          <li><kbd>Esc</kbd> přeskočit</li>
+          <li><kbd>H</kbd> nápověda</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KARTIČKY ===== -->
+  <section id="cards" class="panel">
+    <div class="flash">
+      <div class="figure-card big">
+        <img id="cardImage" alt="obrázek organismu">
+        <div class="figure-meta">
+          <span class="badge" id="cardGroup"></span>
+          <span class="counter" id="cardCounter"></span>
+        </div>
+      </div>
+      <div class="flash-side">
+        <p class="muted small">Poznej druh, pak si odkryj odpověď.</p>
+        <div id="cardAnswer" class="flash-answer hidden">
+          <h2 id="cardName"></h2>
+          <p class="muted" id="cardLatin"></p>
+        </div>
+        <button id="revealBtn" class="btn primary">Zobrazit odpověď</button>
+        <div class="actions">
+          <button id="prevBtn" class="btn ghost">← Předchozí</button>
+          <button id="nextBtn" class="btn ghost">Další →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PŘEHLED ===== -->
+  <section id="list" class="panel">
+    <div class="list-tools">
+      <input id="search" type="search" placeholder="Hledat druh…">
+      <span class="muted small" id="listCount"></span>
+    </div>
+    <div class="grid" id="listGrid"></div>
+  </section>
+
+</div>
+
+<footer class="wrap foot">
+  <p class="muted small">Obrázky: Wikimedia Commons / Wikipedie (volné licence). Stránka slouží k procvičení poznávačky.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

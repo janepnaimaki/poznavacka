@@ -1,0 +1,167 @@
+:root{
+  --bg:#f4f6f3;
+  --panel:#ffffff;
+  --ink:#1d2a24;
+  --muted:#6b7d74;
+  --line:#e2e8e3;
+  --accent:#2f7a5b;
+  --accent-soft:#e6f2ec;
+  --warn:#c2410c;
+  --ok:#15803d;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(20,40,30,.06), 0 8px 24px -12px rgba(20,40,30,.18);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.5;
+}
+
+.wrap{width:min(1080px,100% - 32px);margin:0 auto}
+
+/* ---------- horní lišta ---------- */
+.topbar{
+  background:linear-gradient(180deg,#ffffff,#fbfcfb);
+  border-bottom:1px solid var(--line);
+  padding:16px 0;
+  margin-bottom:18px;
+}
+.topbar-inner{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}
+.brand .dot{
+  width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#5cc08d,#2f7a5b);
+  box-shadow:0 0 0 6px var(--accent-soft);
+}
+.brand h1{font-size:20px;margin:0;letter-spacing:.2px}
+.brand p{margin:0;font-size:12.5px;color:var(--muted)}
+
+.score-box{display:flex;gap:10px}
+.score-box>div{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:6px 14px;text-align:center;min-width:74px;
+}
+.score-box strong{display:block;font-size:18px;line-height:1.2}
+.score-box span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+
+/* ---------- filtry skupin ---------- */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{
+  border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  padding:6px 12px;border-radius:999px;font-size:13px;cursor:pointer;
+  transition:.15s;font-weight:600;
+}
+.chip:hover{border-color:#bcd2c6;color:var(--ink)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* ---------- záložky ---------- */
+.tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.tab{
+  background:none;border:none;padding:10px 16px;font-size:14.5px;font-weight:600;
+  color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;
+}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+.panel{display:none}
+.panel.active{display:block}
+
+/* ---------- kvíz ---------- */
+.quiz-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+
+.figure-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+}
+.figure-card img{
+  display:block;width:100%;height:clamp(240px,42vh,440px);
+  object-fit:cover;background:#e9efeb;
+}
+.figure-card.big img{height:clamp(280px,52vh,520px)}
+.figure-meta{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:10px 14px;border-top:1px solid var(--line);background:#fcfdfc;
+}
+.badge{
+  background:var(--accent-soft);color:var(--accent);font-weight:700;
+  font-size:11.5px;letter-spacing:.7px;text-transform:uppercase;
+  padding:3px 9px;border-radius:999px;
+}
+.counter{font-size:12.5px;color:var(--muted)}
+
+.quiz-side{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.question{margin:0 0 14px;font-size:18px}
+
+#answer{
+  width:100%;padding:13px 14px;font-size:16px;border:1px solid var(--line);
+  border-radius:12px;background:#fbfcfb;outline:none;transition:.15s;
+}
+#answer:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:#fff}
+
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{
+  border-radius:12px;padding:11px 16px;font-size:14.5px;font-weight:600;
+  border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:.15s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#276b4f}
+.btn.ghost{background:#fff}
+.btn.ghost:hover{border-color:#bcd2c6}
+
+.feedback{margin-top:14px;font-weight:600;min-height:24px}
+.feedback.ok{color:var(--ok)}
+.feedback.bad{color:var(--warn)}
+.feedback small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
+
+.hintline{margin:4px 0 0;color:var(--muted);font-size:13.5px;min-height:20px}
+
+.progress{height:7px;border-radius:999px;background:#e9efeb;margin-top:18px;overflow:hidden}
+.progress>div{height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .25s}
+
+.small{font-size:12.5px}
+.muted{color:var(--muted)}
+.hidden{display:none !important}
+
+.keymap{list-style:none;padding:0;margin:14px 0 0;font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+kbd{
+  background:#f1f5f2;border:1px solid var(--line);border-bottom-width:2px;
+  border-radius:6px;padding:1px 6px;font-size:11px;font-family:inherit;
+}
+
+/* ---------- kartičky ---------- */
+.flash{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px;align-items:start}
+.flash-side{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.flash-answer h2{margin:6px 0 2px;font-size:24px}
+.flash-answer p{margin:0 0 12px}
+
+/* ---------- přehled ---------- */
+.list-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+#search{
+  flex:1;max-width:340px;padding:11px 14px;border:1px solid var(--line);
+  border-radius:12px;font-size:14.5px;background:#fff;outline:none;
+}
+#search:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.tile{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;box-shadow:var(--shadow);
+}
+.tile img{display:block;width:100%;height:130px;object-fit:cover;background:#e9efeb}
+.tile .tile-body{padding:9px 11px 12px}
+.tile strong{display:block;font-size:13.5px;line-height:1.3}
+.tile span{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-top:3px}
+
+.foot{padding:28px 0 40px;text-align:center}
+
+@media (max-width:820px){
+  .quiz-grid,.flash{grid-template-columns:1fr}
+  .score-box{width:100%;justify-content:space-between}
+  .figure-card img,.figure-card.big img{height:clamp(220px,38vh,340px)}
+}
